@@ -13,7 +13,7 @@ spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     # Keep the Hikari pool at its default of 10; don't casually enlarge it (measured under load testing): at 30, COMMIT went 6ms → 16ms,
-    # row-lock wait 59s → 890s, and throughput dropped. The bottleneck is the database (commit flush + inventory row locks); pool queuing is only a symptom, and a bigger pool just moves the queue into the database
+    # row-lock wait 59s → 893s, and throughput dropped. The bottleneck is the database (commit flush + inventory row locks); pool queuing is only a symptom, and a bigger pool just moves the queue into the database
   # Schema is managed by Flyway (db/migration/V*.sql), same as the order service. Databases created by spring.sql.init before Flyway was introduced have no Flyway history table:
   # baseline-on-migrate records such an existing database as V1 and only runs scripts from V2 on; an empty database runs from V1 as usual
   cloud:

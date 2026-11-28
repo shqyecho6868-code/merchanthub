@@ -35,7 +35,7 @@ Each entry: Symptom → Root cause → Fix.
 
 ### P45 · Connection pool queue of 207; a bigger pool made it slower
 - **Symptom**: at 400 orders/s, order's Hikari had 207 pending and all Tomcat threads busy; raising the pool 10 → 30 lowered throughput and doubled P99
-- **Root cause**: the bottleneck was the database (commit fsync + stock row lock); COMMIT went 6 → 16 ms, the stock UPDATE 1.9 → 27 ms, total row-lock wait 59 s → 890 s, while service CPU stayed ≤ 16%. A bigger pool only moves the queue from the application into the database, where more concurrent transactions make every commit slower
+- **Root cause**: the bottleneck was the database (commit fsync + stock row lock); COMMIT went 6 → 16 ms, the stock UPDATE 1.9 → 27 ms, total row-lock wait 59 s → 893 s (server counter `Innodb_row_lock_time`; the stock UPDATE's statement lock time in `performance_schema` went 58 s → 918 s, a different measure), while service CPU stayed ≤ 16%. A bigger pool only moves the queue from the application into the database, where more concurrent transactions make every commit slower
 - **Fix**: rolled back to 10. Lesson: when something queues, find out what it is waiting for before adding resources (HikariCP *About Pool Sizing*)
 
 ### P54 · RDS `Too many connections` after scaling order to 3

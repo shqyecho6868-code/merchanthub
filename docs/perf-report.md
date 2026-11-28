@@ -55,8 +55,12 @@ Service CPU never exceeded 16% and GC pauses were tens of ms: time is spent wait
 | Control at 400/s, P99 | 1618 ms | 1793 / 3220 ms |
 | order COMMIT avg | 6.1 ms | **15.6 ms** |
 | Stock UPDATE avg (control) | 1.9 ms | **27 ms** |
-| Total row-lock wait (control) | 59 s | **890 s** |
+| Total row-lock wait (control) | 59 s | **893 s** |
 | Hot 200/s P99 | 231–652 ms | **1792 ms**, plus 3936 requests fast-failed by the circuit breaker |
+
+Row-lock wait, two measures (pool-30 values are from the first run, like the COMMIT and UPDATE rows):
+- **Used in this report**: MySQL server counter `Innodb_row_lock_time`, delta over the run (`mysql.csv`, column `row_lock_time_ms_total`): 58,873 ms → 893,453 ms. It covers every statement in every database
+- For reference: `performance_schema` lock time of the stock UPDATE statement alone (`top-sql.txt`, column `lock_ms`): 58,180 ms → 918,275 ms. It is a different instrument (statement lock time, not InnoDB row-lock waits), so it does not add up to the counter above
 
 With 10 connections the excess requests wait in the application; with 30 they wait inside the database, where each extra concurrent transaction adds lock contention and log to flush, so every commit gets slower. The pool queue was a symptom. This matches HikariCP's *About Pool Sizing*. Rolled back to 10, with a comment in both services' `application.yml`.
 
