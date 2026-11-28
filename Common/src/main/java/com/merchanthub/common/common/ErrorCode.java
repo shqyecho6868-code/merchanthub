@@ -2,8 +2,6 @@ package com.merchanthub.common.common;
 
 /**
  * Custom error codes
- *
- * Note: messages for the 91xxx/92xxx range come from the ValidationError enum (single source of truth)
  */
 public enum ErrorCode {
     // ============ General errors (40xxx) ============
@@ -18,14 +16,12 @@ public enum ErrorCode {
     NOT_FOUND_ERROR(40400, "Requested data not found"),
     // Rate limited (HTTP 429). The error code mirrors the HTTP status so clients retry later instead of treating it as "order failed"
     TOO_MANY_REQUESTS(42900, "Too many orders for this merchant right now, please try again later"),
-    SENSITIVE_WORD_ERROR(40003, "Request rejected: contains sensitive words"),
 
     // ============ System errors (50xxx) ============
     SYSTEM_ERROR(50000, "Internal system error"),
     OPERATION_ERROR(50001, "Operation failed"),
     INVALID_PARAMETER_ERROR(50003, "Parameter validation failed"),
     PLEASE_LOGIN(50004, "Please log in first"),
-    SAME_LOGIN_CONFLICT(50005, "Account is logged in elsewhere"),
     SYSTEM_BUSY(50008, "System busy, please try again later"),
 
     // ============ Trading: product / order (60xxx), inventory (61xxx) ============
@@ -54,19 +50,9 @@ public enum ErrorCode {
     APPLICATION_IN_PROGRESS(63005, "An onboarding application is already in progress"),
 
     // ============ User errors (70xxx) ============
-    PHONE_EMAIL_ERROR(70000, "Invalid phone number/email format"),
     USER_ALREADY_EXISTS(70001, "User already exists"),
     USER_NOT_EXISTS(70002, "User does not exist"),
-    REGISTER_ERROR(70003, "Registration failed"),
-    LOGIN_ERROR_CODE(70004, "Invalid verification code"),
-    LOGIN_ERROR(70005, "Login failed: wrong username or password"),
-    LoginPasswordError(70006, "Passwords do not match"),
-
-    // ============ WebSocket parameter errors (90xxx) ============
-    SIGNAL_TYPE_ERROR(90000, "A one-to-one message must specify a receiver"),
-    GROUP_TYPE_ERROR(90001, "A group message must not specify a receiver"),
-    INVALID_TOKEN(90003, "Invalid token, please log in again"),
-    USER_EMAIL_LIST_EMPTY(90004, "User email list is empty; check that the user service is healthy or that any users are registered");
+    LOGIN_ERROR(70005, "Login failed: wrong username or password");
 
     /**
      * Status code

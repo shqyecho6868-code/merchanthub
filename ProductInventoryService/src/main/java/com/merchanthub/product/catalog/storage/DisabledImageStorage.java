@@ -7,7 +7,7 @@ import java.time.Duration;
 
 /**
  * Placeholder used when S3 isn't configured (local dev, tests): image APIs fail with "not enabled", other features are unaffected.
- * The local docker-compose has no MinIO; we don't add an object store just for local demos.
+ * The local docker-compose has no object store; we don't add one just for local demos.
  */
 public class DisabledImageStorage implements ImageStorage {
 

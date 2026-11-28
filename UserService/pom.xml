@@ -8,7 +8,7 @@
         <version>0.0.1-SNAPSHOT</version>
     </parent>
 
-    <!-- Directory and artifactId keep the legacy name UserService; the service name (Nacos registration) is user-tenant -->
+    <!-- Directory and artifactId are UserService; the service name (Nacos registration) is user-tenant -->
     <artifactId>UserService</artifactId>
     <name>UserService</name>
     <description>user-tenant: accounts / login / tenants / merchant onboarding and product listing approvals (hosts the Flowable engine)</description>

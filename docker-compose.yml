@@ -214,7 +214,7 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:
-      - "9091:9090"                    # host port 9090 is often taken by the MinIO console, so 9091
+      - "9091:9090"                    # host port 9090 is often taken by other local tools, so 9091
     volumes:
       - ./perf/monitor/prometheus.yml:/etc/prometheus/prometheus.yml:ro
     networks:

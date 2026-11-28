@@ -35,7 +35,7 @@ merchanthub:
       log-path: /tmp/xxl-job
   storage:
     s3:
-      # Product images: S3 replaces MinIO (ProductImageService)
+      # Product images on S3 (ProductImageService)
       enabled: true
       bucket: ${S3_BUCKET}
       region: ${AWS_REGION}

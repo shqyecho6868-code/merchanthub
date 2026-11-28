@@ -61,7 +61,7 @@
 		  so mismatched versions fail at runtime with NoSuchMethodError. It was once pinned to 2.0.31 to match canal 1.1.7, which broke RocketMQ client requests.
 		-->
 		<fastjson2.version>2.0.58</fastjson2.version>
-		<!-- Distributed scheduling (replaces ShedLock). 3.x requires JDK 17 / Spring 6, matching this project's baseline -->
+		<!-- Distributed job scheduling. 3.x requires JDK 17 / Spring 6, matching this project's baseline -->
 		<xxl-job.version>3.4.2</xxl-job.version>
 		<!--
 		  Flowable 7.2.0 is built on Spring Boot 3.5.4 / Spring 6.2 / MyBatis 3.5.19,

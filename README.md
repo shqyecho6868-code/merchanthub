@@ -4,7 +4,7 @@
 
 **English** | [中文](README.zh-CN.md)
 
-Backend of a multi-merchant (multi-tenant) e-commerce trading platform. Tenancy is platform → merchant → staff, with buyers as platform-level users. Covers products & SKUs, inventory reserve / confirm / release, an order state machine with trade snapshots, mock payments with callbacks, Flowable approvals, real-time order push over Netty, order search on Elasticsearch, and reconciliation jobs. A learning project rebuilt from a distributed IM system; the focus is on **the engineering practices behind transactional consistency and tenant isolation**. No frontend.
+Backend of a multi-merchant (multi-tenant) e-commerce trading platform. Tenancy is platform → merchant → staff, with buyers as platform-level users. Covers products & SKUs, inventory reserve / confirm / release, an order state machine with trade snapshots, mock payments with callbacks, Flowable approvals, real-time order push over Netty, order search on Elasticsearch, and reconciliation jobs. A learning project; the focus is on **the engineering practices behind transactional consistency and tenant isolation**. No frontend.
 
 ## Architecture
 
@@ -95,7 +95,7 @@ Requires Docker and JDK 17. The build pins JDK 17 through Maven Toolchains, so r
 
 | Module | Line coverage |
 |---|---|
-| Common | 57.0% |
+| Common | 73.1% |
 | GateWay | 92.7% |
 | OrderService | 85.8% (70% gate) |
 | PaymentService | 91.7% (70% gate) |
@@ -103,7 +103,7 @@ Requires Docker and JDK 17. The build pins JDK 17 through Maven Toolchains, so r
 | RealTimeService | 85.0% |
 | UserService | 85.7% |
 
-> From a local `./mvnw verify` on commit eafaab3. PaymentService may come out one line lower on CI because of concurrency timing; the CI Summary page has the latest numbers.
+> From a local `./mvnw verify` on 2026-11-28 (after removing unused code from Common). PaymentService may come out one line lower on CI because of concurrency timing; the CI Summary page has the latest numbers.
 
 ## Load testing
 

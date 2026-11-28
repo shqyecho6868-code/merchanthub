@@ -12,7 +12,7 @@ spring:
     active: ${SPRING_PROFILES_ACTIVE:dev}
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-  # New service uses Flyway from day one (db/migration/V*.sql); no legacy database, so no baseline needed
+  # Uses Flyway from the first version (db/migration/V*.sql), so no baseline is needed
   data:
     redis:
       database: 0

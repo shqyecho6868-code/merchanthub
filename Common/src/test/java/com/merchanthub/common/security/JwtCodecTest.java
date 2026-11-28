@@ -52,10 +52,10 @@ class JwtCodecTest {
     }
 
     @Test
-    @DisplayName("Old hard-coded secret (62 chars, no = padding) fails at startup")
-    void rejectsUnpaddedLegacyKey() {
-        String legacy = "shanyangcodebackendInfiniteChatshanyangcodebackendInfiniteChat";
-        assertThatThrownBy(() -> new JwtCodec(legacy)).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("multiple of 4");
+    @DisplayName("A 62-char secret without = padding fails at startup")
+    void rejectsUnpaddedKey() {
+        String unpadded = "merchanthubBackendSecretKeyForTestsOnlymerchanthubBackendSecre";
+        assertThatThrownBy(() -> new JwtCodec(unpadded)).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("multiple of 4");
     }
 
     @Test

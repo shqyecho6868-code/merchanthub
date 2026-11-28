@@ -92,7 +92,7 @@ resource "aws_elasticache_cluster" "redis" {
   apply_immediately  = true
 }
 
-# ---------- S3: product images (replaces MinIO) + ops files ----------
+# ---------- S3: product images + ops files ----------
 resource "random_id" "bucket" {
   byte_length = 4
 }

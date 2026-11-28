@@ -4,7 +4,7 @@
 
 [English](README.md) | **中文**
 
-多商家（多租户）电商交易平台后端。平台 → 商家 → 员工三级租户，买家是平台级用户；覆盖商品与 SKU、库存预占 / 确认 / 释放、订单状态机与交易快照、模拟支付与回调、Flowable 审批、Netty 订单实时推送、ES 订单搜索、对账补偿。学习项目，由分布式 IM 项目改造而来，重点在**交易一致性和多租户隔离的工程做法**，不做前端。
+多商家（多租户）电商交易平台后端。平台 → 商家 → 员工三级租户，买家是平台级用户；覆盖商品与 SKU、库存预占 / 确认 / 释放、订单状态机与交易快照、模拟支付与回调、Flowable 审批、Netty 订单实时推送、ES 订单搜索、对账补偿。学习项目，重点在**交易一致性和多租户隔离的工程做法**，不做前端。
 
 ## 架构
 
@@ -95,7 +95,7 @@ cp .env.example .env && docker compose up -d    # 全部中间件（填好 .env 
 
 | 模块 | 行覆盖率 |
 |---|---|
-| Common | 57.0% |
+| Common | 73.1% |
 | GateWay | 92.7% |
 | OrderService | 85.8%（70% 门禁） |
 | PaymentService | 91.7%（70% 门禁） |
@@ -103,7 +103,7 @@ cp .env.example .env && docker compose up -d    # 全部中间件（填好 .env 
 | RealTimeService | 85.0% |
 | UserService | 85.7% |
 
-> 数据来自本地 `./mvnw verify`（commit eafaab3），PaymentService 因并发时序在 CI 上可能低 1 行；最新数字以 CI Summary 页为准。
+> 数据来自本地 `./mvnw verify`（2026-11-28，Common 删除无用代码后），PaymentService 因并发时序在 CI 上可能低 1 行；最新数字以 CI Summary 页为准。
 
 ## 压测
 
