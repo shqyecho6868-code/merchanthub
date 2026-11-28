@@ -60,7 +60,7 @@ flowchart LR
 
 ### 4. Observability & cloud deployment
 - **End-to-end traceId**: the gateway issues `X-Trace-Id` → each service puts it in the MDC → Feign forwards it → it is stored in the outbox and sent as a RocketMQ message property → consumers restore it. One checkout shows the same traceId in the order request thread, the outbox relay thread and the realtime consumer thread
-- **AWS in one command**: Terraform manages the VPC, ALB, 6 ECS Fargate services, RDS MySQL, ElastiCache, S3 and CloudWatch (~100 resources). GitHub Actions deploys with OIDC short-lived credentials (no stored access keys): once CI is green it builds images and rolls them out, rolling back automatically if a service fails to start
+- **AWS in one command**: Terraform manages the VPC, ALB, 6 ECS Fargate services, RDS MySQL, ElastiCache, S3 and CloudWatch. GitHub Actions deploys with OIDC short-lived credentials (no stored access keys): once CI is green it builds images and rolls them out, rolling back automatically if a service fails to start
 
 ## Tech stack
 

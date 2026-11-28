@@ -60,7 +60,7 @@ flowchart LR
 
 ### 4. 可观测与云上部署
 - **traceId 全链路**：网关生成 `X-Trace-Id` → 各服务放进 MDC → Feign 透传 → 存进本地消息表并写入 RocketMQ 消息属性 → 消费者恢复。一次下单在 order 请求线程、发件箱线程、realtime 消费线程的日志里是同一个 traceId
-- **AWS 一键建 / 删**：Terraform 管 VPC、ALB、ECS Fargate × 6、RDS MySQL、ElastiCache、S3、CloudWatch（约 100 个资源）；GitHub Actions 用 OIDC 临时凭证（不存 Access Key），CI 全绿后自动构建镜像、滚动部署，起不来自动回滚
+- **AWS 一键建 / 删**：Terraform 管 VPC、ALB、ECS Fargate × 6、RDS MySQL、ElastiCache、S3、CloudWatch；GitHub Actions 用 OIDC 临时凭证（不存 Access Key），CI 全绿后自动构建镜像、滚动部署，起不来自动回滚
 
 ## 技术栈
 
