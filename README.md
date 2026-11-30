@@ -123,6 +123,8 @@ Single-machine local test (all services and middleware on one laptop); numbers a
 
 ### On AWS (us-east-1)
 
+> The cloud environment is created on demand and destroyed after each round to control cost, so it is not running now. Load-test and failure-drill results are in [`docs/perf-report.md`](docs/perf-report.md).
+
 One Fargate task per service (0.5 vCPU / 1 GB), RDS db.t4g.micro; k6 runs inside the VPC (4 ms RTT) and goes through ALB → gateway → order.
 
 | Scenario | Result | Bottleneck / observation | Data check |

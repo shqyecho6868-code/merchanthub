@@ -123,6 +123,8 @@ cp .env.example .env && docker compose up -d    # 全部中间件（填好 .env 
 
 ### 云上（AWS us-east-1）
 
+> 云环境按需创建，每轮测试后销毁以控制成本，目前没有在运行。压测和故障演练结果见 [`docs/perf-report.md`](docs/perf-report.md)。
+
 每个服务 1 个 Fargate task（0.5 vCPU / 1 GB）、RDS db.t4g.micro；k6 在 VPC 内发压（RTT 4 ms），经 ALB → gateway → order。
 
 | 场景 | 结果 | 瓶颈 / 现象 | 数据检查 |

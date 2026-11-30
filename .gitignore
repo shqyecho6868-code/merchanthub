@@ -43,8 +43,6 @@ app.env
 *.jks
 *.log
 *.jar
-### Local secrets, never committed ###
-.env
 
 ### Load-test output ###
 perf/results/*
@@ -56,6 +54,7 @@ perf/results/*
 *.tfstate.*
 *.tfplan
 terraform.tfvars
+*.auto.tfvars
 crash.log
 .claude/worktrees/
 
