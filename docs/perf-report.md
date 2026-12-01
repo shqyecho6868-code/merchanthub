@@ -112,6 +112,8 @@ Lessons: scale the whole path and budget DB connections first; shed load at the 
 
 The ~40 s error window ≈ the gateway's Spring Cloud LoadBalancer instance cache (35 s default) still routing to the stopped instance. The remaining 2 instances carried 60/s, so traffic recovered before the replacement came up.
 
+Order loss was not counted for this drill on its own. "No lost orders" comes from the single data check run once after all cloud runs (§2.4: 89,919 orders in the DB ≥ 55,752 k6 successes), which covers this drill together with every other cloud run.
+
 ### 2.4 Data check after all cloud runs (`perf/cloud/check.sh`)
 
 - ✅ no overselling; stock reconciles (initial − available = reserved + confirmed); one successful payment per order; amount paid = amount due
